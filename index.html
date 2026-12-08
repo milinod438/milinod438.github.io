@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>milinod</title>
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f1ec;--bg2:#e7e4da;--ink:#1b1f3a;--mut:#4a4f73;--glow:#b8730a;--card:#ffffffa6;--line:#1b1f3a26;--btn:#fff8e6;--orb:#e6b673;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--bg2:#1e2126;--ink:#e9ebf0;--mut:#9ba1ae;--glow:#e3a85e;--card:#ffffff0c;--line:#ffffff22;--btn:#15171b;--orb:#e3a85e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171b;--bg2:#1e2126;--ink:#e9ebf0;--mut:#9ba1ae;--glow:#e3a85e;--card:#ffffff0c;--line:#ffffff22;--btn:#15171b;--orb:#e3a85e;color-scheme:dark}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3,.brand,.btn{font-family:Philosopher,Georgia,serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{font-size:26px;font-weight:700;color:var(--glow);text-decoration:none;margin-inline-end:auto;letter-spacing:.5px}
+nav{display:flex;gap:18px}
+nav a{text-decoration:none;color:var(--mut);font-size:15px}nav a:hover{color:var(--ink)}
+.ib{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--glow);background:transparent;color:var(--glow);font:600 14px system-ui,sans-serif;cursor:pointer}
+.ib:hover{background:var(--glow);color:var(--btn)}
+.lang{position:relative}
+#lm{max-height:70vh;overflow:auto;position:absolute;inset-inline-end:0;top:46px;margin:0;padding:6px;list-style:none;background:var(--bg2);border:1px solid var(--line);border-radius:12px;min-width:140px;box-shadow:0 10px 30px #0004}
+#lm[hidden]{display:none}
+#lm button{width:100%;text-align:start;padding:9px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+#lm button:hover,#lm button.on{background:var(--card);color:var(--glow)}
+.hero{position:relative;padding:64px 0 60px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;position:relative;z-index:1}
+h1{font-size:clamp(54px,9vw,96px);line-height:1;margin:0 0 16px;color:var(--glow);text-shadow:0 0 30px color-mix(in srgb,var(--glow) 40%,transparent)}
+.sub{font-size:clamp(18px,2.4vw,22px);max-width:28em;color:var(--mut);margin:0 0 18px}
+.only{display:inline-block;margin:0 0 26px;padding:6px 14px;border:1px solid var(--glow);border-radius:999px;color:var(--glow);font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 34px;border-radius:999px;background:var(--glow);color:var(--btn);font-size:22px;font-weight:700;text-decoration:none;box-shadow:0 0 34px color-mix(in srgb,var(--glow) 45%,transparent);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.ib:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.meta{margin:14px 0 0;font-size:14px;color:var(--mut)}
+.win{border:1px solid var(--line);border-radius:14px;background:var(--bg2);box-shadow:0 20px 60px #0005;overflow:hidden}
+.bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mut)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}.bar span{margin-inline-start:8px;font-family:Philosopher,Georgia,serif;font-size:14px}
+.wb{display:grid;grid-template-columns:130px 1fr;min-height:250px}
+.side{padding:10px;border-inline-end:1px solid var(--line);display:grid;gap:6px;align-content:start}
+.g{padding:9px 10px;border-radius:8px;font-size:14px;color:var(--mut)}.g.on{background:var(--card);color:var(--glow);font-weight:600;border:1px solid var(--glow)}
+.mn{position:relative;display:grid;place-items:center;text-align:center;padding:16px;gap:8px;align-content:center}
+.orb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#fff6d6 0,var(--orb) 14%,color-mix(in srgb,var(--orb) 30%,transparent) 48%,transparent 72%);animation:pulse 3.4s ease-in-out infinite}
+.mn b{font-family:Philosopher,Georgia,serif;font-size:22px}
+.pl{padding:8px 26px;border-radius:999px;background:var(--glow);color:var(--btn);font:700 16px Philosopher,Georgia,serif}
+.ff{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px 3px var(--glow);opacity:0;animation:fly linear infinite}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.85}}
+@keyframes fly{0%{opacity:0;transform:translateY(0)}20%,80%{opacity:.8}100%{opacity:0;transform:translateY(-120px)}}
+section{padding:56px 0}
+h2{font-size:clamp(30px,5vw,44px);margin:0 0 28px;color:var(--glow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.card .ic{font-size:32px}
+.card h3{margin:8px 0 6px;font-size:22px}
+.card p{margin:0;color:var(--mut)}
+.tag{display:inline-block;margin-top:12px;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--glow);color:var(--btn)}
+.card.soon{border-style:dashed;opacity:.75}.card.soon .tag{background:none;border:1px solid var(--mut);color:var(--mut)}
+.steps{counter-reset:s}
+.steps .card{position:relative;padding-top:30px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;inset-inline-start:20px;width:34px;height:34px;border-radius:50%;background:var(--glow);color:var(--btn);display:grid;place-items:center;font:700 18px Philosopher,Georgia,serif}
+.alt{background:var(--bg2)}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px;padding:0 18px}
+summary{cursor:pointer;padding:16px 0;font-weight:600;list-style-position:inside}
+details p{margin:0 0 16px;color:var(--mut)}
+footer{padding:30px 0 44px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.lnk{color:var(--glow);font-size:20px;font-weight:600;word-break:break-all;text-decoration:none}
+a.lnk:hover{text-decoration:underline}
+.cp{height:30px;font-size:13px;margin-inline-start:10px}
+#contact .sub{margin-bottom:24px}
+@media (max-width:760px){nav{display:none}.hero .wrap{grid-template-columns:1fr}.hero{padding-top:36px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top">✦ milinod</a>
+  <nav><a href="#games" data-i="n1"></a><a href="#how" data-i="n2"></a><a href="#faq" data-i="n3"></a><a href="#contact" data-i="n4"></a></nav>
+  <button class="ib" id="tb" aria-label="Theme">◐</button>
+  <div class="lang">
+    <button class="ib" id="lb" aria-haspopup="true" aria-expanded="false">🌍 <span id="lc"></span></button>
+    <ul id="lm" hidden>
+      <li><button data-l="ru">Русский</button></li>
+      <li><button data-l="he">עברית</button></li>
+      <li><button data-l="en">English</button></li>
+      <li><button data-l="es">Español</button></li>
+      <li><button data-l="de">Deutsch</button></li>
+      <li><button data-l="fr">Français</button></li>
+      <li><button data-l="zh">中文</button></li>
+      <li><button data-l="ar">العربية</button></li>
+    </ul>
+  </div>
+</div></header>
+
+<main id="top">
+<div class="hero" id="ff"><div class="wrap">
+  <div>
+    <h1>milinod</h1>
+    <p class="sub" data-i="sub"></p>
+    <span class="only" data-i="only"></span><br>
+    <a class="btn" id="dl" href="https://github.com/milinod438/milinod-launcher/releases/latest/download/milinod_setup.exe" download="milinod_setup.exe"><span>⬇</span><span data-i="dl"></span></a>
+    <p class="meta" data-i="meta"></p>
+  </div>
+  <div class="win" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i><span>milinod</span></div>
+    <div class="wb">
+      <div class="side"><div class="g on">🪲 <span data-i="gname"></span></div><div class="g">🧟 Rotten</div><div class="g">🌃 Night Fork</div><div class="g">✦ <span data-i="soon"></span></div></div>
+      <div class="mn"><div class="orb"></div><b data-i="gname"></b><span class="pl" data-i="play"></span></div>
+    </div>
+  </div>
+</div></div>
+
+<section id="games"><div class="wrap">
+  <h2 data-i="gh"></h2>
+  <div class="grid">
+    <div class="card"><div class="ic">🪲</div><h3 data-i="gname"></h3><p data-i="gd"></p><span class="tag" data-i="tag1"></span></div>
+    <div class="card"><div class="ic">🧟</div><h3>Rotten</h3><p data-i="rd"></p><span class="tag" data-i="tag1"></span></div>
+    <div class="card"><div class="ic">🌃</div><h3>Night Fork</h3><p data-i="nfd"></p><span class="tag" data-i="tag1"></span></div>
+    <div class="card soon"><div class="ic">✦</div><h3 data-i="soon"></h3><p data-i="sd"></p><span class="tag" data-i="tag2"></span></div>
+  </div>
+</div></section>
+
+<section id="why" class="alt"><div class="wrap">
+  <h2 data-i="fh"></h2>
+  <div class="grid">
+    <div class="card"><div class="ic">🎮</div><h3 data-i="f1t"></h3><p data-i="f1d"></p></div>
+    <div class="card"><div class="ic">🔒</div><h3 data-i="f2t"></h3><p data-i="f2d"></p></div>
+    <div class="card"><div class="ic">🌍</div><h3 data-i="f3t"></h3><p data-i="f3d"></p></div>
+    <div class="card"><div class="ic">💾</div><h3 data-i="f4t"></h3><p data-i="f4d"></p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2 data-i="hw"></h2>
+  <div class="grid steps">
+    <div class="card"><h3 data-i="s1t"></h3><p data-i="s1d"></p></div>
+    <div class="card"><h3 data-i="s2t"></h3><p data-i="s2d"></p></div>
+    <div class="card"><h3 data-i="s3t"></h3><p data-i="s3d"></p></div>
+  </div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap">
+  <h2 data-i="fq"></h2>
+  <details><summary data-i="q1"></summary><p data-i="a1"></p></details>
+  <details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+  <details><summary data-i="q3"></summary><p data-i="a3"></p></details>
+  <p style="text-align:center;margin-top:34px"><a class="btn" id="dl2" href="https://github.com/milinod438/milinod-launcher/releases/latest/download/milinod_setup.exe" download="milinod_setup.exe"><span>⬇</span><span data-i="dl"></span></a></p>
+</div></section>
+<section id="contact"><div class="wrap">
+  <h2 data-i="ch"></h2><p class="sub" data-i="cd"></p>
+  <div class="grid">
+    <div class="card"><div class="ic">✉️</div><h3 data-i="ce"></h3><p><a class="lnk" dir="ltr" href="mailto:milinod438@gmail.com">milinod438@gmail.com</a></p></div>
+    <div class="card"><div class="ic">💬</div><h3 data-i="cdc"></h3><p><span class="lnk" dir="ltr">milinod</span><button class="ib cp" data-copy="milinod" data-i="copy"></button></p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap" data-i="foot"></div></footer>
+
+<script>
+(function(){
+const DL='https://github.com/milinod438/milinod-launcher/releases/latest/download/milinod_setup.exe'; // прямая ссылка на установщик лаунчера (релиз v1.0.0 на GitHub)
+const $=id=>document.getElementById(id);
+$('dl').href=DL;$('dl2').href=DL;
+// Скачивание без ухода со страницы: файл грузится через скрытый iframe, GitHub не открывается на виду
+function startDownload(e){
+  e.preventDefault();
+  const f=document.createElement('iframe');
+  f.style.display='none';f.src=DL;
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),60000);
+}
+$('dl').addEventListener('click',startDownload);$('dl2').addEventListener('click',startDownload);
+const T={
+ru:{n1:'Игры',n2:'Установка',n3:'Вопросы',n4:'Связь',ch:'Обратная связь',cd:'Нашли ошибку, есть идея или вопрос? Напишите нам.',ce:'Почта',cdc:'Discord',copy:'Скопировать',copied:'Скопировано',
+ sub:'Лаунчер с играми для Windows. Скачайте его один раз, а игры устанавливаются прямо внутри.',
+ only:'Игры скачиваются только через лаунчер milinod',
+ dl:'Скачать лаунчер для Windows',meta:'Windows 10 и 11',
+ gname:'Светлячок',play:'Играть',soon:'Скоро',
+ gh:'Игры в лаунчере',gd:'Аркада в тёмной пещере: собирай искры, прячься от теней, покупай улучшения и открывай достижения.',
+ tag1:'Доступно',tag2:'Скоро',sd:'Новые игры появятся здесь.',
+ fh:'Почему milinod',
+ f1t:'Все игры в одном окне',f1d:'Библиотека игр, из которой можно сразу запустить любую.',
+ f2t:'Игры только в лаунчере',f2d:'Саму игру можно скачать только через milinod, отдельных файлов нет.',
+ f3t:'Языки',f3d:'Игры сейчас доступны на русском, английском и иврите.',
+ f4t:'Свой прогресс',f4d:'Монеты, улучшения и ачивки хранятся в файле рядом с игрой.',
+ hw:'Как начать',s1t:'Скачайте лаунчер',s1d:'Нажмите «Скачать лаунчер для Windows».',
+ s2t:'Запустите milinod',s2d:'Установите лаунчер и откройте его.',
+ s3t:'Выберите игру',s3d:'Найдите «Светлячка» в списке, установите и играйте.',
+ fq:'Частые вопросы',
+ q1:'Windows пишет «Защитили ваш компьютер». Что делать?',a1:'Файл не подписан, поэтому так бывает. Нажмите «Подробнее», затем «Выполнить в любом случае».',
+ q2:'Можно ли скачать игру без лаунчера?',a2:'Нет. Игры устанавливаются только через лаунчер milinod.',
+ q3:'Какие игры уже есть?',a3:'Сейчас доступен «Светлячок». Новые игры будут добавляться в лаунчер.',
+ foot:'milinod — лаунчер игр для Windows'},
+en:{n1:'Games',n2:'Install',n3:'FAQ',n4:'Contact',ch:'Feedback',cd:'Found a bug, have an idea or a question? Write to us.',ce:'Email',cdc:'Discord',copy:'Copy',copied:'Copied',
+ sub:'A game launcher for Windows. Download it once, and install games right inside.',
+ only:'Games can only be downloaded through the milinod launcher',
+ dl:'Download the launcher for Windows',meta:'Windows 10 and 11',
+ gname:'Firefly',play:'Play',soon:'Coming soon',
+ gh:'Games in the launcher',gd:'A dark-cave arcade: collect sparks, hide from shadows, buy upgrades and unlock achievements.',
+ tag1:'Available',tag2:'Coming soon',sd:'New games will appear here.',
+ fh:'Why milinod',
+ f1t:'All games in one window',f1d:'A game library where you can launch anything right away.',
+ f2t:'Games only in the launcher',f2d:'The game itself can only be downloaded through milinod, there are no separate files.',
+ f3t:'Languages',f3d:'Games are currently available in Russian, English and Hebrew.',
+ f4t:'Your own progress',f4d:'Coins, upgrades and achievements are kept in a file next to the game.',
+ hw:'Getting started',s1t:'Download the launcher',s1d:'Press “Download the launcher for Windows”.',
+ s2t:'Run milinod',s2d:'Install the launcher and open it.',
+ s3t:'Pick a game',s3d:'Find Firefly in the list, install it and play.',
+ fq:'Questions',
+ q1:'Windows says “Windows protected your PC”. What now?',a1:'The file is unsigned, so this can happen. Click “More info”, then “Run anyway”.',
+ q2:'Can I download a game without the launcher?',a2:'No. Games are installed only through the milinod launcher.',
+ q3:'Which games are there already?',a3:'Firefly is available now. New games will be added to the launcher.',
+ foot:'milinod: a game launcher for Windows'},
+he:{n1:'משחקים',n2:'התקנה',n3:'שאלות',n4:'יצירת קשר',ch:'משוב',cd:'מצאתם באג, יש לכם רעיון או שאלה? כתבו לנו.',ce:'דוא״ל',cdc:'Discord',copy:'העתקה',copied:'הועתק',
+ sub:'משגר משחקים ל־Windows. מורידים אותו פעם אחת, והמשחקים מותקנים ישירות בתוכו.',
+ only:'אפשר להוריד משחקים רק דרך המשגר milinod',
+ dl:'הורדת המשגר ל־Windows',meta:'Windows 10 ו־11',
+ gname:'גחלילית',play:'שחק',soon:'בקרוב',
+ gh:'משחקים במשגר',gd:'ארקייד במערה חשוכה: אסוף ניצוצות, התחמק מצללים, קנה שיפורים ופתח הישגים.',
+ tag1:'זמין',tag2:'בקרוב',sd:'משחקים חדשים יופיעו כאן.',
+ fh:'למה milinod',
+ f1t:'כל המשחקים בחלון אחד',f1d:'ספריית משחקים שממנה אפשר להפעיל כל משחק מיד.',
+ f2t:'משחקים רק במשגר',f2d:'את המשחק עצמו אפשר להוריד רק דרך milinod, אין קבצים נפרדים.',
+ f3t:'שפות',f3d:'כרגע המשחקים זמינים ברוסית, באנגלית ובעברית.',
+ f4t:'ההתקדמות שלך',f4d:'מטבעות, שיפורים והישגים נשמרים בקובץ לצד המשחק.',
+ hw:'איך מתחילים',s1t:'הורידו את המשגר',s1d:'לחצו על ״הורדת המשגר ל־Windows״.',
+ s2t:'הפעילו את milinod',s2d:'התקינו את המשגר ופתחו אותו.',
+ s3t:'בחרו משחק',s3d:'מצאו את גחלילית ברשימה, התקינו ושחקו.',
+ fq:'שאלות נפוצות',
+ q1:'Windows מציג ״Windows הגן על המחשב״. מה עושים?',a1:'הקובץ לא חתום ולכן זה קורה. לחצו על ״מידע נוסף״ ואז ״הפעל בכל זאת״.',
+ q2:'אפשר להוריד משחק בלי המשגר?',a2:'לא. משחקים מותקנים רק דרך המשגר milinod.',
+ q3:'אילו משחקים כבר יש?',a3:'כרגע זמין גחלילית. משחקים חדשים יתווספו למשגר.',
+ foot:'milinod: משגר משחקים ל־Windows'}};
+Object.assign(T,{
+es:{n1:'Juegos',n2:'Instalación',n3:'Preguntas',n4:'Contacto',ch:'Comentarios',cd:'¿Encontraste un error, tienes una idea o una pregunta? Escríbenos.',ce:'Correo',cdc:'Discord',copy:'Copiar',copied:'Copiado',
+ sub:'Un lanzador de juegos para Windows. Descárgalo una vez e instala los juegos dentro.',only:'Los juegos solo se descargan a través del lanzador milinod',
+ dl:'Descargar el lanzador para Windows',meta:'Windows 10 y 11',gname:'Luciérnaga',play:'Jugar',soon:'Próximamente',
+ gh:'Juegos del lanzador',gd:'Un arcade en una cueva oscura: recoge chispas, escóndete de las sombras, compra mejoras y desbloquea logros.',tag1:'Disponible',tag2:'Próximamente',sd:'Aquí aparecerán nuevos juegos.',
+ fh:'Por qué milinod',f1t:'Todos los juegos en una ventana',f1d:'Una biblioteca desde la que puedes abrir cualquier juego al instante.',
+ f2t:'Juegos solo en el lanzador',f2d:'El juego solo se descarga a través de milinod, no hay archivos sueltos.',
+ f3t:'Idiomas',f3d:'Los juegos están disponibles en ruso, inglés y hebreo.',f4t:'Tu propio progreso',f4d:'Monedas, mejoras y logros se guardan en un archivo junto al juego.',
+ hw:'Cómo empezar',s1t:'Descarga el lanzador',s1d:'Pulsa «Descargar el lanzador para Windows».',s2t:'Abre milinod',s2d:'Instala el lanzador y ábrelo.',
+ s3t:'Elige un juego',s3d:'Busca Luciérnaga en la lista, instálalo y juega.',fq:'Preguntas frecuentes',
+ q1:'Windows dice «Windows protegió su PC». ¿Qué hago?',a1:'El archivo no está firmado, por eso ocurre. Pulsa «Más información» y luego «Ejecutar de todas formas».',
+ q2:'¿Puedo descargar un juego sin el lanzador?',a2:'No. Los juegos se instalan solo a través del lanzador milinod.',
+ q3:'¿Qué juegos hay ya?',a3:'Ahora está disponible Luciérnaga. Se añadirán más juegos al lanzador.',foot:'milinod: un lanzador de juegos para Windows'},
+de:{n1:'Spiele',n2:'Installation',n3:'Fragen',n4:'Kontakt',ch:'Feedback',cd:'Fehler gefunden, eine Idee oder eine Frage? Schreib uns.',ce:'E-Mail',cdc:'Discord',copy:'Kopieren',copied:'Kopiert',
+ sub:'Ein Spiele-Launcher für Windows. Einmal herunterladen, Spiele direkt darin installieren.',only:'Spiele lassen sich nur über den milinod-Launcher herunterladen',
+ dl:'Launcher für Windows herunterladen',meta:'Windows 10 und 11',gname:'Glühwürmchen',play:'Spielen',soon:'Bald',
+ gh:'Spiele im Launcher',gd:'Ein Arcade-Spiel in einer dunklen Höhle: Funken sammeln, Schatten meiden, Upgrades kaufen und Erfolge freischalten.',tag1:'Verfügbar',tag2:'Bald',sd:'Neue Spiele erscheinen hier.',
+ fh:'Warum milinod',f1t:'Alle Spiele in einem Fenster',f1d:'Eine Bibliothek, aus der du jedes Spiel sofort starten kannst.',
+ f2t:'Spiele nur im Launcher',f2d:'Das Spiel gibt es nur über milinod, keine separaten Dateien.',
+ f3t:'Sprachen',f3d:'Die Spiele sind auf Russisch, Englisch und Hebräisch verfügbar.',f4t:'Dein Fortschritt',f4d:'Münzen, Upgrades und Erfolge liegen in einer Datei neben dem Spiel.',
+ hw:'So geht es los',s1t:'Launcher herunterladen',s1d:'Klicke auf „Launcher für Windows herunterladen“.',s2t:'milinod starten',s2d:'Installiere den Launcher und öffne ihn.',
+ s3t:'Spiel auswählen',s3d:'Such Glühwürmchen in der Liste, installiere es und spiel los.',fq:'Häufige Fragen',
+ q1:'Windows meldet „Der PC wurde geschützt“. Was tun?',a1:'Die Datei ist nicht signiert, deshalb passiert das. Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.',
+ q2:'Kann ich ein Spiel ohne Launcher herunterladen?',a2:'Nein. Spiele werden nur über den milinod-Launcher installiert.',
+ q3:'Welche Spiele gibt es schon?',a3:'Derzeit ist Glühwürmchen verfügbar. Weitere Spiele kommen in den Launcher.',foot:'milinod: ein Spiele-Launcher für Windows'},
+fr:{n1:'Jeux',n2:'Installation',n3:'Questions',n4:'Contact',ch:'Retours',cd:'Une erreur, une idée ou une question ? Écrivez-nous.',ce:'E-mail',cdc:'Discord',copy:'Copier',copied:'Copié',
+ sub:'Un lanceur de jeux pour Windows. Téléchargez-le une fois, puis installez les jeux directement dedans.',only:'Les jeux se téléchargent uniquement via le lanceur milinod',
+ dl:'Télécharger le lanceur pour Windows',meta:'Windows 10 et 11',gname:'Luciole',play:'Jouer',soon:'Bientôt',
+ gh:'Jeux du lanceur',gd:'Un jeu d’arcade dans une grotte sombre : ramassez des étincelles, fuyez les ombres, achetez des améliorations et débloquez des succès.',tag1:'Disponible',tag2:'Bientôt',sd:'De nouveaux jeux apparaîtront ici.',
+ fh:'Pourquoi milinod',f1t:'Tous les jeux dans une fenêtre',f1d:'Une bibliothèque d’où lancer n’importe quel jeu tout de suite.',
+ f2t:'Jeux uniquement dans le lanceur',f2d:'Le jeu ne se télécharge que via milinod, sans fichiers séparés.',
+ f3t:'Langues',f3d:'Les jeux sont disponibles en russe, en anglais et en hébreu.',f4t:'Votre progression',f4d:'Pièces, améliorations et succès sont conservés dans un fichier à côté du jeu.',
+ hw:'Pour commencer',s1t:'Téléchargez le lanceur',s1d:'Cliquez sur « Télécharger le lanceur pour Windows ».',s2t:'Lancez milinod',s2d:'Installez le lanceur et ouvrez-le.',
+ s3t:'Choisissez un jeu',s3d:'Trouvez Luciole dans la liste, installez-le et jouez.',fq:'Questions fréquentes',
+ q1:'Windows affiche « Windows a protégé votre ordinateur ». Que faire ?',a1:'Le fichier n’est pas signé, c’est pourquoi cela arrive. Cliquez sur « Informations complémentaires », puis « Exécuter quand même ».',
+ q2:'Puis-je télécharger un jeu sans le lanceur ?',a2:'Non. Les jeux s’installent uniquement via le lanceur milinod.',
+ q3:'Quels jeux existent déjà ?',a3:'Luciole est disponible pour l’instant. D’autres jeux seront ajoutés au lanceur.',foot:'milinod : un lanceur de jeux pour Windows'},
+zh:{n1:'游戏',n2:'安装',n3:'常见问题',n4:'联系',ch:'反馈',cd:'发现错误、有想法或问题？欢迎联系我们。',ce:'邮箱',cdc:'Discord',copy:'复制',copied:'已复制',
+ sub:'适用于 Windows 的游戏启动器。下载一次，即可在其中安装游戏。',only:'游戏只能通过 milinod 启动器下载',
+ dl:'下载 Windows 版启动器',meta:'Windows 10 和 11',gname:'萤火虫',play:'开始游戏',soon:'即将推出',
+ gh:'启动器中的游戏',gd:'黑暗洞穴中的街机游戏：收集火花，躲避阴影，购买升级并解锁成就。',tag1:'可用',tag2:'即将推出',sd:'新游戏将出现在这里。',
+ fh:'为什么选择 milinod',f1t:'所有游戏集中在一个窗口',f1d:'一个游戏库，可立即启动任意游戏。',
+ f2t:'游戏仅限启动器',f2d:'游戏只能通过 milinod 下载，没有单独的文件。',
+ f3t:'语言',f3d:'游戏目前提供俄语、英语和希伯来语。',f4t:'你的进度',f4d:'金币、升级和成就保存在游戏旁边的文件中。',
+ hw:'如何开始',s1t:'下载启动器',s1d:'点击“下载 Windows 版启动器”。',s2t:'运行 milinod',s2d:'安装启动器并打开它。',
+ s3t:'选择游戏',s3d:'在列表中找到萤火虫，安装并开始游戏。',fq:'常见问题',
+ q1:'Windows 提示“Windows 已保护你的电脑”，怎么办？',a1:'文件没有签名，所以会出现这种提示。点击“更多信息”，然后点击“仍要运行”。',
+ q2:'可以不用启动器下载游戏吗？',a2:'不可以。游戏只能通过 milinod 启动器安装。',
+ q3:'目前有哪些游戏？',a3:'目前可玩的是萤火虫，之后会向启动器添加更多游戏。',foot:'milinod：Windows 游戏启动器'},
+ar:{n1:'الألعاب',n2:'التثبيت',n3:'الأسئلة',n4:'تواصل',ch:'الملاحظات',cd:'وجدت خطأ أو لديك فكرة أو سؤال؟ راسلنا.',ce:'البريد',cdc:'Discord',copy:'نسخ',copied:'تم النسخ',
+ sub:'مشغّل ألعاب لنظام Windows. نزّله مرة واحدة وثبّت الألعاب داخله مباشرة.',only:'لا يمكن تنزيل الألعاب إلا عبر مشغّل milinod',
+ dl:'تنزيل المشغّل لنظام Windows',meta:'Windows 10 و 11',gname:'اليراعة',play:'العب',soon:'قريبًا',
+ gh:'ألعاب المشغّل',gd:'لعبة أركيد في كهف مظلم: اجمع الشرارات، واختبئ من الظلال، واشترِ التحسينات، وافتح الإنجازات.',tag1:'متاحة',tag2:'قريبًا',sd:'ستظهر هنا ألعاب جديدة.',
+ fh:'لماذا milinod',f1t:'كل الألعاب في نافذة واحدة',f1d:'مكتبة تشغّل منها أي لعبة فورًا.',
+ f2t:'الألعاب في المشغّل فقط',f2d:'لا تُنزَّل اللعبة إلا عبر milinod، ولا توجد ملفات منفصلة.',
+ f3t:'اللغات',f3d:'الألعاب متاحة حاليًا بالروسية والإنجليزية والعبرية.',f4t:'تقدّمك الخاص',f4d:'تُحفظ العملات والتحسينات والإنجازات في ملف بجانب اللعبة.',
+ hw:'كيف تبدأ',s1t:'نزّل المشغّل',s1d:'اضغط «تنزيل المشغّل لنظام Windows».',s2t:'شغّل milinod',s2d:'ثبّت المشغّل وافتحه.',
+ s3t:'اختر لعبة',s3d:'ابحث عن اليراعة في القائمة، ثبّتها والعب.',fq:'أسئلة شائعة',
+ q1:'يعرض Windows «حمى Windows جهاز الكمبيوتر». ماذا أفعل؟',a1:'الملف غير موقّع، لذلك يحدث هذا. اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال».',
+ q2:'هل يمكنني تنزيل لعبة بدون المشغّل؟',a2:'لا. تُثبَّت الألعاب فقط عبر مشغّل milinod.',
+ q3:'ما الألعاب المتوفرة حاليًا؟',a3:'اليراعة متاحة الآن، وستُضاف ألعاب أخرى إلى المشغّل.',foot:'milinod: مشغّل ألعاب لنظام Windows'}
+});
+Object.assign(T.ru,{rd:'3D-хоррор от первого лица: отбивайся от волн гниющих зомби, прокачивай оружие, побеждай боссов.',a3:'Сейчас доступны «Светлячок» и Rotten. Новые игры будут добавляться в лаунчер.'});
+Object.assign(T.en,{rd:'A 3D first-person horror: fight off waves of rotting zombies, upgrade your weapons and defeat bosses.',a3:'Firefly and Rotten are available now. New games will be added to the launcher.'});
+Object.assign(T.he,{rd:'אימה תלתּמימדית בגוף ראשון: הדפו גלי זומבים נרקבים, שדרגו נשק והביסו בוסים.',a3:'כרגע זמינים גחלילית וּRotten. משחקים חדשים יתווספו למשגר.'});
+Object.assign(T.es,{rd:'Terror 3D en primera persona: repele oleadas de zombis podridos, mejora tus armas y derrota jefes.',a3:'Ahora están disponibles Luciérnaga y Rotten. Se añadirán más juegos al lanzador.'});
+Object.assign(T.de,{rd:'3D-Horror aus der Ego-Perspektive: wehre Wellen verwesender Zombies ab, verbessere deine Waffen und besiege Bosse.',a3:'Derzeit sind Glühwürmchen und Rotten verfügbar. Weitere Spiele kommen in den Launcher.'});
+Object.assign(T.fr,{rd:'Horreur 3D à la première personne : repoussez des vagues de zombies putréfiés, améliorez vos armes et battez des boss.',a3:'Luciole et Rotten sont disponibles pour l’instant. D’autres jeux seront ajoutés au lanceur.'});
+Object.assign(T.zh,{rd:'第一人称3D恐怖游戏：抵御一波波腐烂的僵尸，升级武器并击败首领。',a3:'目前可玩的是萤火虫和 Rotten，之后会向启动器添加更多游戏。'});
+Object.assign(T.ar,{rd:'لعبة رعب ثلاثية الأبعاد بمنظور الشخص الأول: صدّ موجات الزومبي المتعفنين، وطوّر أسلحتك واهزم الزعماء.',a3:'اليراعة وRotten متاحتان الآن، وستُضاف ألعاب أخرى إلى المشغّل.'});
+Object.assign(T.ru,{nfd:'Открытый 3D-город от третьего лица: машины, перестрелки, драки, розыск и история Лиама. Клавиатура и геймпад.',a3:'Сейчас доступны «Светлячок», Rotten и Night Fork. Новые игры будут добавляться в лаунчер.'});
+Object.assign(T.en,{nfd:'An open 3D city in third person: cars, shootouts, fistfights, wanted levels and Liam’s story. Keyboard and gamepad.',a3:'Firefly, Rotten and Night Fork are available now. New games will be added to the launcher.'});
+Object.assign(T.he,{nfd:'עיר תלת־ממדית פתוחה בגוף שלישי: מכוניות, קרבות יריות ואגרופים, מצב מבוקש וסיפורו של ליאם. מקלדת וג׳ויסטיק.',a3:'כרגע זמינים גחלילית, Rotten ו־Night Fork. משחקים חדשים יתווספו למשגר.'});
+Object.assign(T.es,{nfd:'Una ciudad 3D abierta en tercera persona: coches, tiroteos, peleas, nivel de búsqueda y la historia de Liam. Teclado y mando.',a3:'Ahora están disponibles Luciérnaga, Rotten y Night Fork. Se añadirán más juegos al lanzador.'});
+Object.assign(T.de,{nfd:'Eine offene 3D-Stadt aus der Third-Person-Sicht: Autos, Schießereien, Prügeleien, Fahndungslevel und Liams Geschichte. Tastatur und Controller.',a3:'Derzeit sind Glühwürmchen, Rotten und Night Fork verfügbar. Weitere Spiele kommen in den Launcher.'});
+Object.assign(T.fr,{nfd:'Une ville 3D ouverte à la troisième personne : voitures, fusillades, bagarres, niveau de recherche et l’histoire de Liam. Clavier et manette.',a3:'Luciole, Rotten et Night Fork sont disponibles pour l’instant. D’autres jeux seront ajoutés au lanceur.'});
+Object.assign(T.zh,{nfd:'第三人称开放3D城市：驾车、枪战、斗殴、通缉系统和利亚姆的故事。支持键盘和手柄。',a3:'目前可玩的是萤火虫、Rotten 和 Night Fork，之后会向启动器添加更多游戏。'});
+Object.assign(T.ar,{nfd:'مدينة ثلاثية الأبعاد مفتوحة بمنظور الشخص الثالث: سيارات واشتباكات بالأسلحة وقتال بالأيدي ومستوى مطلوب وقصة ليام. لوحة مفاتيح ويد تحكم.',a3:'اليراعة وRotten وNight Fork متاحة الآن، وستُضاف ألعاب أخرى إلى المشغّل.'});
+const CODE={es:'ES',de:'DE',fr:'FR',zh:'中文',ar:'AR',ru:'RU',en:'EN',he:'עב'};
+let lang='en';
+try{lang=localStorage.getItem('ml-site-lang')||''}catch(e){}
+if(!T[lang]){const n=(navigator.language||'en').slice(0,2);lang=n==='iw'?'he':(T[n]?n:'en')}
+function apply(){const d=T[lang];
+  document.documentElement.lang=lang;document.documentElement.dir=(lang==='he'||lang==='ar')?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=d[e.dataset.i]??T.en[e.dataset.i]});
+  $('lc').textContent=CODE[lang];document.title='milinod — '+d.dl;
+  document.querySelectorAll('#lm button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  try{localStorage.setItem('ml-site-lang',lang)}catch(e){}}
+apply();
+const lm=$('lm'),lb=$('lb');
+function menu(o){lm.hidden=!o;lb.setAttribute('aria-expanded',o)}
+lb.onclick=e=>{e.stopPropagation();menu(lm.hidden)};
+document.addEventListener('click',()=>menu(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+lm.querySelectorAll('button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;apply();menu(false)});
+$('tb').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark'};
+document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent=T[lang].copied;setTimeout(()=>{b.textContent=T[lang].copy},1500)}).catch(()=>{})}catch(e){}});
+const h=$('ff');for(let i=0;i<14;i++){const s=document.createElement('i');s.className='ff';
+  s.style.cssText='left:'+Math.random()*100+'%;top:'+(40+Math.random()*55)+'%;animation-duration:'+(5+Math.random()*7)+'s;animation-delay:-'+Math.random()*9+'s';h.appendChild(s)}
+})();
+</script>
+</body>
+</html>
